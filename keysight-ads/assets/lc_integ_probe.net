@@ -1,0 +1,8 @@
+; smoke 3: integration-method probe. Ideal LC tank, 1 GHz, started from 1 V on C1, 25 steps per period.
+; Run once per IntegMethod value (0, 1, 2) and compare the amplitude at the end:
+; trapezoidal keeps it, Gear damps it. Tells you which number means which method on this ADS version.
+Options ResourceUsage=yes UseNutmegFormat=no TopDesignName="lc_probe"
+L:L1 n1 0 L=1n
+C:C1 n1 0 C=25.33p InitCond=1
+OutputPlan:Plan1 Type="Output" UseNodeNestLevel=no UseEquationNestLevel=no UseSavedEquationNestLevel=no UseDeviceCurrentNestLevel=no UseCurrentNestLevel=no NodeName[1]="n1"
+Tran:Tran1 StartTime=0 StopTime=50 nsec MaxTimeStep=40 psec IntegMethod=1 MaxGearOrder=2 UseInitCond=yes OutputPlan="Plan1"

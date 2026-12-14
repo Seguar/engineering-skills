@@ -1,0 +1,4 @@
+# Local-only scan terms: they name projects, boards, machines and people.
+tools/*.local.json
+__pycache__/
+*.pyc

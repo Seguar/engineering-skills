@@ -1,0 +1,6 @@
+; smoke 1: RC step, tau = R*C = 1 ns. Proves licence, netlist syntax, raw reader. Expect n2 = 1 - exp(-(t-1ns)/1ns).
+Options ResourceUsage=yes UseNutmegFormat=no TopDesignName="rc_smoke" Temp=27 Tnom=27
+V_Source:V1 n1 0 V_Tran=pwl(time, 0,0, 1n,0, 1.01n,1, 10n,1)
+R:R1 n1 n2 R=1000 Ohm
+C:C1 n2 0 C=1 pF
+Tran:Tran1 StartTime=0 StopTime=10 nsec MaxTimeStep=5 psec

@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to tools/denylist.local.json (git ignores that name) and fill in your own terms. The local file names your projects, customers, boards, machines, people and embargoed work, so it must never be committed. Severity per profile: generic / project = error | warn | null (not checked). flags: 'i' (default) for case-insensitive, '' for case-sensitive.",
+  "rules": [
+    {"category": "EMBARGO", "generic": "error", "project": "error", "pattern": "\\bname-of-embargoed-work\\b", "note": "embargoed work"},
+    {"category": "PERSONAL", "generic": "error", "project": "error", "pattern": "\\bsomeone's-name\\b", "note": "person"},
+    {"category": "PROJECT", "generic": "warn", "project": null, "pattern": "\\bproject-code-name\\b", "note": "project name: fine in a project skill, not in a generic one"}
+  ],
+  "allow": [
+    {"skill": "some-skill", "pattern": "exact text that is fine", "reason": "why it is fine"}
+  ]
+}

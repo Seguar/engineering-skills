@@ -1,0 +1,11 @@
+; smoke S2: multilayer Substrate + PC_Line pair (offset stripline, 4 ports). Proves the pin order and the mixed-mode transform.
+; Expect the through path pin 1 -> pin 4 (near = 1,2; far = 4,3), |S21| > 0.99 in both modes; at 1 GHz Zdiff about 99 ohm, Zcomm about 28.8 ohm (ADS 2027).
+Options ResourceUsage=yes UseNutmegFormat=no
+model Sub1 Substrate N=3 Er[1]=4 H[1]=.12 mm TanD[1]=.02 Er[2]=4 H[2]=.15 mm TanD[2]=.02 T[1]=.015 mm Cond[1]=5.8e7 LayerType[1]="ground" T[2]=.015 mm Cond[2]=5.8e7 LayerType[2]="signal" T[3]=.015 mm Cond[3]=5.8e7 LayerType[3]="ground"
+PC_Line:X p1 p2 p3 p4 Subst="Sub1" N=2 Length=1 mm W[1]=.09 mm W[2]=.09 mm S[1]=.15 mm Layer[1]=2 Layer[2]=2
+Port:P1 p1 0 Num=1 Z=50
+Port:P2 p2 0 Num=2 Z=50
+Port:P3 p3 0 Num=3 Z=50
+Port:P4 p4 0 Num=4 Z=50
+S_Param:SP1 CalcS=yes SweepVar="freq" SweepPlan="S1"
+SweepPlan:S1 Start=0.1 GHz Stop=10 GHz Step=0.1 GHz

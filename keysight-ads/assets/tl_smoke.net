@@ -1,0 +1,9 @@
+; smoke 2: matched ideal line, delay check. TLIN4 electrical length E in degrees at F (Hz): with F=1, E = delay*360.
+; Expect n5 to follow n4 by 100 ps at the 50 % point; the limited output plan saves n4 and n5 only.
+Options ResourceUsage=yes UseNutmegFormat=no TopDesignName="tl_smoke" Temp=27 Tnom=27
+V_Source:V1 n1 0 V_Tran=pwl(time, 0,0, 1n,0, 1.01n,1, 10n,1)
+R:R2 n1 n4 R=50
+TLIN4:T1 n4 0 n5 0 Z=50 E=(1e-10)*360 F=1
+R:R3 n5 0 R=50
+OutputPlan:Plan1 Type="Output" UseNodeNestLevel=no UseEquationNestLevel=no UseSavedEquationNestLevel=no UseDeviceCurrentNestLevel=no UseCurrentNestLevel=no NodeName[1]="n4" NodeName[2]="n5"
+Tran:Tran1 StartTime=0 StopTime=3 nsec MaxTimeStep=1 psec OutputPlan="Plan1"

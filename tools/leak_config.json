@@ -1,0 +1,20 @@
+{
+ "_comment": "Allow entries for tools/leak_scan.py: {\"skill\": \"<name> or *\", \"pattern\": \"regex\", \"reason\": \"why it is fine\"}.",
+ "allow": [
+  {
+   "skill": "rfsoc-dfe",
+   "pattern": "XCZU63/64/65/67DR",
+   "reason": "the public device family of RFSoC DFE parts"
+  },
+  {
+   "skill": "pcb-kicad",
+   "pattern": "2025-06-18",
+   "reason": "MCP protocol version string, not a date"
+  },
+  {
+   "skill": "vivado-pynq",
+   "pattern": "`ZCU104` and `VCK190`",
+   "reason": "board folders that ship with upstream PYNQ v4.0.0"
+  }
+ ]
+}

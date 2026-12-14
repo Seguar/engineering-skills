@@ -1,0 +1,9 @@
+; smoke S1: S_Param with MSUB/MLIN and two ports. Proves the S-parameter analysis line, the substrate model and the complex raw reader.
+; Expect Z0 from the 1 mm coupon at 100 MHz within 0.5 % of Hammerstad-Jensen: 50.81 ohm for W/H = 2, Er = 4, T = 0 (ADS 2027 gave 50.8106).
+Options ResourceUsage=yes UseNutmegFormat=no
+model M1 MSUB H=0.1 mm Er=4 T=0 Cond=1e50 TanD=0
+MLIN:X1 a b Subst="M1" W=0.2 mm L=1 mm
+Port:P1 a 0 Num=1 Z=50 Ohm
+Port:P2 b 0 Num=2 Z=50 Ohm
+S_Param:SP1 CalcS=yes SweepVar="freq" SweepPlan="S1"
+SweepPlan:S1 Start=0.1 GHz Stop=10 GHz Step=0.1 GHz
